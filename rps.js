@@ -1,7 +1,13 @@
+//choices
 const r = "rock"
 const p = "paper"
 const s = "scissors"
-//function that randomly generate a number n translate it to the string variables
+
+//starting score
+let hscore = 0
+let cscore = 0
+
+//function that randomly generate a number and returns a string var
 function getcomputerchoice() {
     const choice = Math.floor(Math.random() * 3);
     if (choice === 0) {
@@ -14,7 +20,7 @@ function getcomputerchoice() {
 }
 //function that takes the user answer
 function gethumanchoice() {
-    const choice = prompt("potaa")
+    const choice = prompt("pick rock, paper, or scissors")
     if (choice === "rock") {
         return r;
     } else if (choice === "paper") {
@@ -24,5 +30,17 @@ function gethumanchoice() {
     }
 }
 
+//function that takes the human and computer choices as arguments?
+function playround (manchoice, comchoice) {
+
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+//plays a single round 
+
+//increment the round winner's score and logs a winner announcement
 console.log(getcomputerchoice());
 console.log(gethumanchoice());
