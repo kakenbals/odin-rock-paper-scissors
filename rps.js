@@ -3,10 +3,6 @@ const r = "rock"
 const p = "paper"
 const s = "scissors"
 
-//starting score
-let hscore = 0
-let cscore = 0
-
 //function that randomly generate a number and returns a string var
 function getcomputerchoice() {
     const choice = Math.floor(Math.random() * 3);
@@ -18,19 +14,24 @@ function getcomputerchoice() {
         return s;
     }
 }
-//function that takes the user answer
+//function that takes the user answer n keeps it lowercase
 function gethumanchoice() {
-    const choice = prompt("pick rock, paper, or scissors")
-    if (choice === "rock") {
+    const choice = prompt("rock, paper, or scissors")
+    const clean = choice.trim().toLowerCase();
+    if (clean === "rock") {
         return r;
-    } else if (choice === "paper") {
+    } else if (clean === "paper") {
         return p;
-    } else if (choice === "scissors") {
+    } else if (clean === "scissors") {
         return s;
     }
 }
 
-//function that takes the human and computer choices as arguments?
+//starting score
+let hscore = 0
+let cscore = 0
+
+//function that takes the human and computer choices as arguments
 function playround (manchoice, comchoice) {
 
 }
