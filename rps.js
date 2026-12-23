@@ -31,17 +31,31 @@ function gethumanchoice() {
 let hscore = 0
 let cscore = 0
 
-//function that takes the human and computer choices as arguments
-function playround (manchoice, comchoice) {
-
+//Rock paper scissors logic and win lose message
+function playround (humanchoice, computerchoice) {
+    if (humanchoice === computerchoice){
+        console.log("draw")
+    } else if (humanchoice === r && computerchoice === s) {
+        hscore++;
+        console.log("You win!")
+    } else if (humanchoice === s && computerchoice === p) {
+        hscore++;
+        console.log("You win!")
+    }else if (humanchoice === p && computerchoice === r) {
+        hscore++;
+        console.log("You win!")
+    }else {
+        cscore++
+        console.log("You Lose!")
+    }
 }
+const humanSelection = gethumanchoice();
+const computerSelection = getcomputerchoice();
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection);
+playround(humanSelection, computerSelection);
+console.log("Human:", humanSelection, "Computer:", computerSelection);
 //plays a single round 
 
-//increment the round winner's score and logs a winner announcement
-console.log(getcomputerchoice());
-console.log(gethumanchoice());
+// //increment the round winner's score and logs a winner announcement
+// console.log(getcomputerchoice());
+// console.log(gethumanchoice());
