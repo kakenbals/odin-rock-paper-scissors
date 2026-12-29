@@ -24,17 +24,39 @@ function gethumanchoice() {
         return p;
     } else if (clean === "scissors") {
         return s;
+    }else {
+        console.log("invalid")
     }
 }
 
-//starting score
-let hscore = 0
-let cscore = 0
+//function that runs the whole match
+function playgame () {
+    let hscore = 0
+    let cscore = 0
 
-//Rock paper scissors logic and win lose message
+//for loop 5 rounds new return value each round + displays score per round, break after best of 3
+    for (let round = 1; round <= 5; round++) { 
+        const humanSelection = gethumanchoice();
+        const computerSelection = getcomputerchoice();
+        playround(humanSelection, computerSelection);
+        console.log("human: " + hscore + " clanker: " + cscore);
+        if (hscore === 3 || cscore === 3) {
+            break;
+        }
+    }
+//scoring board logic best of 3
+    if (hscore > cscore) {
+            console.log("You're so goated")
+        } else if (cscore > hscore) {
+            console.log("You're such a bum loser, losing to a clanker")
+        }else {
+            console.log("Nothing matters")
+        }
+
+    //Rock paper scissors logic and results log
 function playround (humanchoice, computerchoice) {
     if (humanchoice === computerchoice){
-        console.log("draw")
+        console.log("Draw!")
     } else if (humanchoice === r && computerchoice === s) {
         hscore++;
         console.log("You win!")
@@ -49,13 +71,5 @@ function playround (humanchoice, computerchoice) {
         console.log("You Lose!")
     }
 }
-const humanSelection = gethumanchoice();
-const computerSelection = getcomputerchoice();
-
-playround(humanSelection, computerSelection);
-console.log("Human:", humanSelection, "Computer:", computerSelection);
-//plays a single round 
-
-// //increment the round winner's score and logs a winner announcement
-// console.log(getcomputerchoice());
-// console.log(gethumanchoice());
+}
+playgame()
